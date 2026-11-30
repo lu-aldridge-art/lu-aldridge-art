@@ -19,8 +19,24 @@
     "title": "Wind swept",
     "price": 75,
     "dimensions": "49 x 38 cm",
-    "image": "/lu-aldridge-art/images/uploads/IMG_8006.jpeg",
+    "image": "/lu-aldridge-art/images/uploads/framed windswept.png",
     "description": "Oil on hand made thick edge canvas. Framed in a wooden hand made floating frame.",
+    "checkoutUrl": ""
+  },
+  {
+    "title": "Winter",
+    "price": 35,
+    "dimensions": "28cm x 23 cm",
+    "image": "/lu-aldridge-art/images/uploads/winter.png",
+    "description": "Original oil on canvas board in hand made hardwood frame",
+    "checkoutUrl": ""
+  },
+  {
+    "title": "Clouds of colour",
+    "price": 35,
+    "dimensions": "28cm x 23cm",
+    "image": "/lu-aldridge-art/images/uploads/clouds of colour.png",
+    "description": "Original oil painting on canvas board in handmade hardwood frame",
     "checkoutUrl": ""
   }
 ]
