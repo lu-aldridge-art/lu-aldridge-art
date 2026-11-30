@@ -1031,23 +1031,60 @@ function openModal(index) {
 
   const buyButton = document.getElementById("modalBuy");
 
-  if (painting.checkoutUrl) {
-    buyButton.href = painting.checkoutUrl;
-    buyButton.target = "_blank";
-    buyButton.rel = "noopener noreferrer";
-    buyButton.textContent = "Purchase artwork";
-  } else {
-    buyButton.href = "mailto:lualdridge1@gmail.com?subject=" +
-      encodeURIComponent("Enquiry about " + (painting.title || "this painting"));
-
-    buyButton.removeAttribute("target");
-    buyButton.removeAttribute("rel");
-    buyButton.textContent = "Enquire about this painting";
-  }
+  // Store the selected painting's index for the Cloudflare Worker.
+  buyButton.href = "#";
+  buyButton.removeAttribute("target");
+  buyButton.removeAttribute("rel");
+  buyButton.textContent = "Purchase artwork";
+  buyButton.dataset.paintingIndex = String(index);
+  buyButton.setAttribute("aria-label", "Purchase " + (painting.title || "this painting"));
 
   document.getElementById("paintingModal").classList.add("active");
   document.body.style.overflow = "hidden";
 }
+
+/* STRIPE CHECKOUT */
+const CHECKOUT_ENDPOINT =
+  "https://lu-aldridge-checkout.callumianaldridge.workers.dev/create-checkout-session";
+
+document.getElementById("modalBuy").addEventListener("click", async event => {
+  event.preventDefault();
+
+  const buyButton = event.currentTarget;
+  const index = Number(buyButton.dataset.paintingIndex);
+
+  if (!Number.isInteger(index) || index < 0 || !paintings[index]) {
+    alert("Sorry, this painting could not be found. Please refresh the page and try again.");
+    return;
+  }
+
+  const originalText = buyButton.textContent;
+  buyButton.textContent = "Opening secure checkout...";
+  buyButton.style.pointerEvents = "none";
+  buyButton.setAttribute("aria-disabled", "true");
+
+  try {
+    const response = await fetch(CHECKOUT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ index })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.url) {
+      throw new Error(result.error || "Checkout could not be started.");
+    }
+
+    window.location.href = result.url;
+  } catch (error) {
+    console.error("Stripe checkout error:", error);
+    alert(error.message || "Sorry, checkout is unavailable. Please try again.");
+    buyButton.textContent = originalText;
+    buyButton.style.pointerEvents = "";
+    buyButton.removeAttribute("aria-disabled");
+  }
+});
 
 /* CLOSE PAINTING */
 function closeModal() {
