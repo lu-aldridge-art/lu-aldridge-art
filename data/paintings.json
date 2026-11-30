@@ -38,5 +38,21 @@
     "image": "/lu-aldridge-art/images/uploads/clouds of colour.png",
     "description": "Original oil painting on canvas board in handmade hardwood frame",
     "checkoutUrl": ""
+  },
+  {
+    "title": "Purple Night",
+    "price": 35,
+    "dimensions": "27 cm x 22cm",
+    "image": "/lu-aldridge-art/images/uploads/Purple night.png",
+    "description": "Oringinal oil painting on canvas board in handmade hardwood frame",
+    "checkoutUrl": ""
+  },
+  {
+    "title": "Echos of dusk",
+    "price": 45,
+    "dimensions": "28 x 23",
+    "image": "/lu-aldridge-art/images/uploads/Echos of dusk.png",
+    "description": "Original oil painting on canvas board in hardwood, handmade frame.",
+    "checkoutUrl": ""
   }
 ]
