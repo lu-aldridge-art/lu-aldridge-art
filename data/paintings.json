@@ -1,6 +1,6 @@
 [
   {
-    "title": "Evening light",
+    "title": "Evening Light",
     "price": 150,
     "dimensions": "70 x 52 cm",
     "image": "/lu-aldridge-art/images/uploads/framed pink big.png",
@@ -8,7 +8,7 @@
     "checkoutUrl": ""
   },
   {
-    "title": "Red sky at night",
+    "title": "Red Sky at Night",
     "price": 100,
     "dimensions": "54 x 43 cm",
     "image": "/lu-aldridge-art/images/uploads/Framed Abstract Ocean Vortex.png",
@@ -16,7 +16,7 @@
     "checkoutUrl": ""
   },
   {
-    "title": "Wind swept",
+    "title": "Wind Swept",
     "price": 100,
     "dimensions": "49 x 38 cm",
     "image": "/lu-aldridge-art/images/uploads/framed windswept.png",
@@ -32,7 +32,7 @@
     "checkoutUrl": ""
   },
   {
-    "title": "Clouds of colour",
+    "title": "Clouds of Colour",
     "price": 40,
     "dimensions": "28cm x 23cm",
     "image": "/lu-aldridge-art/images/uploads/clouds of colour.png",
@@ -48,7 +48,7 @@
     "checkoutUrl": ""
   },
   {
-    "title": "Echos of dusk",
+    "title": "Echos of Dusk",
     "price": 40,
     "dimensions": "28 x 23",
     "image": "/lu-aldridge-art/images/uploads/Echos of dusk.png",
