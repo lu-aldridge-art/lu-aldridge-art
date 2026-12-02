@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -895,25 +894,26 @@ function formatPrice(price) {
 
 /* IMAGE PATH */
 function getImagePath(image) {
-  if (!image) return "";
+  if (!image || typeof image !== "string") return "";
 
-  // Keep complete image URLs unchanged.
-  if (/^https?:\/\//i.test(image) || image.startsWith("data:")) {
-    return image;
+  const path = image.trim();
+
+  if (!path) return "";
+
+  // Keep complete image URLs and embedded images unchanged.
+  if (/^(https?:\/\/|data:|blob:)/i.test(path)) {
+    return path;
   }
 
-  // Keep paths already pointing to the GitHub Pages site unchanged.
-  if (image.startsWith("/lu-aldridge-art/")) {
-    return image;
-  }
+  // The site now uses its own domain, so remove the old
+  // GitHub Pages repository prefix if it is still in the CMS data.
+  const cleanPath = path
+    .replace(/^\/+/, "")
+    .replace(/^lu-aldridge-art\//i, "")
+    .replace(/^\.\//, "");
 
-  // Support root-relative paths from the CMS.
-  if (image.startsWith("/")) {
-    return image;
-  }
-
-  // Support paths stored relative to the repository.
-  return "/lu-aldridge-art/" + image.replace(/^\.?\//, "");
+  // Use a root-relative path on the custom domain.
+  return "/" + cleanPath;
 }
 
 /* DISPLAY PAINTINGS */
