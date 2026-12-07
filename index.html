@@ -153,10 +153,6 @@ nav a:hover{color:var(--teal)}
 .about h2{font-family:var(--display);font-size:48px;font-weight:600;letter-spacing:-2px;margin-bottom:25px}
 .about p{font-size:12px;line-height:2.2;color:var(--muted);max-width:550px;margin:0 auto 30px}
 
-.contact{text-align:center;padding:105px 20px;background:var(--white)}
-.contact .eyebrow{color:var(--teal)}
-.contact p{color:var(--muted);font-size:12px;line-height:2;margin-bottom:25px}
-
 footer{background:var(--teal);color:var(--ivory);padding:70px 7% 30px}
 .footer-top{
   display:grid;grid-template-columns:1fr 1fr 1fr;
@@ -254,13 +250,13 @@ footer{background:var(--teal);color:var(--ivory);padding:70px 7% 30px}
     <div class="brand-subtitle">Original works of art</div>
   </a>
   <nav class="nav-right">
-    <a href="#contact">Contact</a>
+    <a href="#about">Contact</a>
     <a href="#collection">Shop paintings</a>
   </nav>
   <nav class="mobile-nav" id="mobileNav">
     <a href="#collection" onclick="toggleMenu()">Collection</a>
     <a href="#about" onclick="toggleMenu()">The Artist</a>
-    <a href="#contact" onclick="toggleMenu()">Contact</a>
+    <a href="#about" onclick="toggleMenu()">Contact</a>
   </nav>
 </header>
 
@@ -319,16 +315,7 @@ footer{background:var(--teal);color:var(--ivory);padding:70px 7% 30px}
     Through my work, I hope to capture something of the feeling
     of being beside the sea.
   </p>
-  <a href="#contact" class="text-link">Get in touch</a>
-</section>
-
-<section class="contact" id="contact">
-  <div class="eyebrow">Enquiries & commissions</div>
-  <p>
-    Interested in a painting, a commission or simply want to know more?
-    I'd love to hear from you.
-  </p>
-  <a href="mailto:lualdridgeart@gmail.com" class="text-link">Make an enquiry</a>
+  <a href="mailto:lualdridgeart@gmail.com" class="text-link">Get in touch</a>
 </section>
 </main>
 
@@ -337,13 +324,13 @@ footer{background:var(--teal);color:var(--ivory);padding:70px 7% 30px}
     <div class="footer-links">
       <a href="#collection">The collection</a>
       <a href="#about">About the artist</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">Contact</a>
     </div>
     <div class="footer-brand">Lu Aldridge Art</div>
     <div class="footer-links">
       <a href="https://www.instagram.com/lualdridge9/" target="_blank" rel="noopener noreferrer">Instagram @lualdridge9</a>
       <a href="#collection">Original paintings</a>
-      <a href="#contact">Enquiries</a>
+      <a href="mailto:lualdridgeart@gmail.com">Enquiries</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -474,7 +461,6 @@ function openModal(index){
 
   const buyButton=document.getElementById("modalBuy");
 
-  // Reset the purchase control whenever a painting is opened.
   buyButton.style.pointerEvents="";
   buyButton.removeAttribute("aria-disabled");
   buyButton.href="#";
@@ -524,7 +510,6 @@ document.getElementById("modalBuy").addEventListener("click",async event=>{
   }
 });
 
-/* FIX: RESET CHECKOUT STATE WHEN RETURNING FROM STRIPE */
 window.addEventListener("pageshow",()=>{
   const buyButton=document.getElementById("modalBuy");
   if(!buyButton)return;
